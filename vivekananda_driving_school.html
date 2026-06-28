@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivekananda Driving School – Mandapeta, Andhra Pradesh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #6C2BD9;
+    --purple-mid: #8B4CF7;
+    --purple-light: #EDE9FD;
+    --purple-glow: rgba(108,43,217,0.15);
+    --dark: #1A1A2E;
+    --dark2: #2D2D44;
+    --gray: #6B6B80;
+    --light: #F7F7FA;
+    --white: #FFFFFF;
+    --border: #E4E4EF;
+    --road: #111122;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--dark);
+    background: var(--white);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 5%;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    color: var(--purple); letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--dark); }
+  .nav-cta {
+    background: var(--purple); color: var(--white);
+    text-decoration: none; font-weight: 600; font-size: 0.85rem;
+    padding: 9px 20px; border-radius: 6px;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--dark); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 110px 5% 80px;
+    background: var(--road);
+    position: relative; overflow: hidden;
+  }
+  .hero-road {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0, transparent 44%, #FFD600 44%, #FFD600 48%,
+      transparent 48%, transparent 100%
+    );
+    opacity: 0.07;
+  }
+  .hero-glow {
+    position: absolute; top: -80px; right: -80px;
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, rgba(108,43,217,0.35) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; max-width: 680px; }
+  .hero-eyebrow {
+    display: inline-block;
+    background: var(--purple-glow);
+    color: var(--purple-mid);
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 14px; border-radius: 20px;
+    border: 1px solid rgba(139,76,247,0.3);
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800; line-height: 1.15;
+    color: var(--white); letter-spacing: -0.03em;
+    margin-bottom: 18px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(90deg, #A78BFA, #C084FC);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.65); font-size: 1rem;
+    max-width: 480px; margin-bottom: 34px; line-height: 1.7;
+  }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--purple); color: var(--white);
+    text-decoration: none; font-weight: 600;
+    padding: 14px 28px; border-radius: 8px;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.95rem; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--purple-mid); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    text-decoration: none; font-weight: 600;
+    padding: 14px 28px; border-radius: 8px;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.95rem; border: 1.5px solid rgba(255,255,255,0.25);
+    transition: border-color 0.2s;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.5); }
+  .hero-trust {
+    margin-top: 40px; padding-top: 30px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex; gap: 28px; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.55); font-size: 0.82rem;
+  }
+  .trust-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--purple-mid); flex-shrink: 0;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 72px 5%; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--purple);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+    font-weight: 800; letter-spacing: -0.03em;
+    color: var(--dark); line-height: 1.2; margin-bottom: 12px;
+  }
+  .section-sub { color: var(--gray); max-width: 540px; font-size: 0.95rem; margin-bottom: 48px; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--light); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 28px 24px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .service-card:hover {
+    box-shadow: 0 8px 24px rgba(108,43,217,0.1);
+    border-color: var(--purple-mid);
+  }
+  .service-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--purple-light);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px; font-size: 1.3rem;
+  }
+  .service-card h3 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700; font-size: 1rem;
+    color: var(--dark); margin-bottom: 8px;
+  }
+  .service-card p { color: var(--gray); font-size: 0.875rem; line-height: 1.6; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 56px;
+    align-items: center;
+  }
+  .about-text p { color: var(--gray); font-size: 0.95rem; line-height: 1.75; margin-bottom: 16px; }
+  .about-text p:last-of-type { margin-bottom: 28px; }
+  .about-highlight {
+    background: var(--purple-light);
+    border-left: 3px solid var(--purple);
+    padding: 16px 20px; border-radius: 0 8px 8px 0;
+    font-size: 0.9rem; color: var(--dark2); font-weight: 500;
+  }
+  .about-hours {
+    background: var(--road); border-radius: 16px; padding: 36px;
+    color: var(--white);
+  }
+  .about-hours h4 {
+    font-family: 'Inter', sans-serif; font-weight: 700;
+    font-size: 1rem; margin-bottom: 20px; color: rgba(255,255,255,0.7);
+    text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.78rem;
+  }
+  .hours-row {
+    display: flex; justify-content: space-between;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.9rem;
+  }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-time { color: var(--purple-mid); font-weight: 600; }
+  .open-badge {
+    margin-top: 22px; display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(108,43,217,0.25); color: var(--purple-mid);
+    padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+  }
+  .open-dot { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; }
+
+  /* ── WHY US ── */
+  #why { background: var(--light); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;
+  }
+  .why-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px;
+  }
+  .why-card h3 { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--dark); margin-bottom: 8px; }
+  .why-card p { color: var(--gray); font-size: 0.85rem; line-height: 1.6; }
+  .why-num {
+    font-family: 'Inter', sans-serif; font-size: 1.8rem; font-weight: 800;
+    color: var(--purple-light); margin-bottom: 12px; line-height: 1;
+  }
+
+  /* ── CREDIBILITY ── */
+  #credibility { background: var(--white); }
+  .cred-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .cred-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 28px 24px;
+  }
+  .cred-card h3 { font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
+  .cred-card p { color: var(--gray); font-size: 0.875rem; line-height: 1.65; }
+
+  /* ── LOCATION ── */
+  #location { background: var(--light); }
+  .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .location-details { display: flex; flex-direction: column; gap: 20px; }
+  .loc-item { display: flex; gap: 14px; align-items: flex-start; }
+  .loc-icon {
+    width: 40px; height: 40px; border-radius: 8px; background: var(--purple-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .loc-item h4 { font-weight: 600; font-size: 0.9rem; color: var(--dark); margin-bottom: 3px; }
+  .loc-item p, .loc-item a { color: var(--gray); font-size: 0.875rem; text-decoration: none; }
+  .loc-item a:hover { color: var(--purple); }
+  .map-embed {
+    border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+    height: 280px; background: var(--dark2);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px;
+  }
+  .map-embed p { color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+  .btn-map {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--purple); color: var(--white);
+    text-decoration: none; font-weight: 600; font-size: 0.85rem;
+    padding: 10px 20px; border-radius: 8px;
+  }
+  .btn-map:hover { background: var(--purple-mid); }
+
+  /* ── FAQ ── */
+  #faq { background: var(--white); }
+  .faq-list { max-width: 680px; display: flex; flex-direction: column; gap: 12px; }
+  .faq-item {
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  }
+  .faq-q {
+    width: 100%; background: none; border: none; cursor: pointer;
+    padding: 18px 20px; text-align: left;
+    font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 600; color: var(--dark);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .faq-q:hover { color: var(--purple); }
+  .faq-icon { font-size: 1.2rem; color: var(--gray); flex-shrink: 0; transition: transform 0.2s; }
+  .faq-a { padding: 0 20px 16px; color: var(--gray); font-size: 0.875rem; line-height: 1.7; display: none; }
+  .faq-item.open .faq-a { display: block; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--road); }
+  #contact .section-title { color: var(--white); }
+  #contact .section-label { color: var(--purple-mid); }
+  #contact .section-sub { color: rgba(255,255,255,0.5); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .contact-actions { display: flex; flex-direction: column; gap: 14px; }
+  .contact-btn {
+    display: flex; align-items: center; gap: 14px;
+    padding: 18px 22px; border-radius: 10px;
+    text-decoration: none; transition: transform 0.15s, opacity 0.15s;
+  }
+  .contact-btn:hover { transform: translateX(4px); opacity: 0.9; }
+  .contact-btn.call { background: var(--purple); color: var(--white); }
+  .contact-btn.whatsapp { background: #22C55E; color: var(--white); }
+  .contact-btn-icon {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .contact-btn-text strong { display: block; font-weight: 600; font-size: 0.95rem; }
+  .contact-btn-text span { font-size: 0.8rem; opacity: 0.8; }
+  .contact-info { display: flex; flex-direction: column; gap: 20px; }
+  .ci-item { display: flex; gap: 12px; align-items: flex-start; }
+  .ci-icon { font-size: 1.1rem; margin-top: 2px; }
+  .ci-item h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.07em; color: rgba(255,255,255,0.4); font-weight: 600; margin-bottom: 3px; }
+  .ci-item p { color: rgba(255,255,255,0.75); font-size: 0.875rem; line-height: 1.5; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0D0D1A; padding: 30px 5%;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+  .footer-brand { font-family: 'Inter', sans-serif; font-weight: 800; color: var(--purple-mid); font-size: 1rem; }
+  .footer-right { color: rgba(255,255,255,0.3); font-size: 0.8rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 720px) {
+    .about-grid, .location-grid, .contact-grid { grid-template-columns: 1fr; }
+    .hero-trust { gap: 16px; }
+    nav { padding: 14px 4%; }
+    section { padding: 56px 4%; }
+    .hero { padding: 96px 4% 64px; }
+    .map-embed { height: 220px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Vivekananda <span>Driving School</span></a>
+  <a class="nav-cta" href="tel:9246014444">📞 Call Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-road"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">📍 Mandapeta, Andhra Pradesh</div>
+    <h1>Drive with Confidence.<br><em>Learn with Experts.</em></h1>
+    <p class="hero-sub">Professional driving training for cars and two-wheelers in Mandapeta. From nervous beginners to RTO license assistance — we take you the full way.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="tel:9246014444">📞 Call Now</a>
+      <a class="btn-secondary" href="#services">View Services ↓</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><div class="trust-dot"></div>Car & Two-Wheeler Training</div>
+      <div class="trust-item"><div class="trust-dot"></div>RTO License Assistance</div>
+      <div class="trust-item"><div class="trust-dot"></div>Open 6 AM – 8 PM</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-title">Training Built Around You</h2>
+  <p class="section-sub">Whether you're learning from scratch or need help with your RTO license, we have a programme for you.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🚗</div>
+      <h3>Car Driving – Manual</h3>
+      <p>Learn to drive a manual car with structured lessons, from clutch control to confident road driving.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚘</div>
+      <h3>Car Driving – Automatic</h3>
+      <p>Prefer an automatic? We cover smooth starts, highway driving, and urban traffic navigation.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛵</div>
+      <h3>Two-Wheeler Training</h3>
+      <p>Safe, step-by-step two-wheeler lessons for beginners and those looking to refine their skills.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📋</div>
+      <h3>RTO License Assistance</h3>
+      <p>We guide you through the documentation process so you can get your license without the hassle.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧪</div>
+      <h3>Mock Driving Tests</h3>
+      <p>Practise under real test conditions before you go to the RTO. Builds confidence and reduces mistakes.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧘</div>
+      <h3>Nervous Driver Lessons</h3>
+      <p>Special, patient lessons for people anxious about driving. You learn at your own pace, judgement-free.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-label">About the School</div>
+      <h2 class="section-title">Local Training,<br>Serious Results</h2>
+      <p>Vivekananda Driving School is based in Mandapeta, Andhra Pradesh. We offer practical driving education for both cars and two-wheelers, designed to get students from beginner to road-ready in a structured, supportive environment.</p>
+      <p>We also handle the complete RTO licensing process — documentation, test preparation, and mock exams — so students leave us not just with the skill to drive, but with the paperwork to prove it.</p>
+      <div class="about-highlight">Our nervous-driver programme is designed specifically for students who've struggled with anxiety behind the wheel. Lessons are paced, calm, and judgement-free.</div>
+    </div>
+    <div class="about-hours">
+      <h4>School Hours</h4>
+      <div class="hours-row"><span>Monday – Sunday</span><span class="hours-time">6:00 AM – 8:00 PM</span></div>
+      <div class="hours-row"><span>Public Holidays</span><span class="hours-time">By appointment</span></div>
+      <div class="open-badge"><div class="open-dot"></div>Open Every Day</div>
+      <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08);">
+        <p style="color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-bottom: 10px;">Ready to book a slot?</p>
+        <a href="https://wa.me/919246014444" target="_blank" style="display:inline-flex; align-items:center; gap:8px; background:#22C55E; color:#fff; text-decoration:none; font-weight:600; font-size:0.85rem; padding:10px 18px; border-radius:8px;">
+          💬 WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-label">Why Choose Us</div>
+  <h2 class="section-title">Practical Reasons to<br>Learn with Us</h2>
+  <p class="section-sub">We focus on what actually matters to a student: clear training, helpful documentation support, and real test readiness.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <h3>Both Manual & Automatic</h3>
+      <p>Training available for manual and automatic cars — you choose what suits your needs.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <h3>End-to-End RTO Support</h3>
+      <p>We handle the full documentation process so you're not left navigating the RTO alone.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <h3>Mock Tests Included</h3>
+      <p>Practise the actual driving test format before your RTO appointment to reduce nerves and mistakes.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <h3>Nervous Driver Friendly</h3>
+      <p>Dedicated lessons for anxious learners — unhurried, calm, and built around your confidence level.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">05</div>
+      <h3>Early Morning Slots</h3>
+      <p>We open at 6 AM — ideal for students and working professionals who need early-morning sessions.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">06</div>
+      <h3>Local & Accessible</h3>
+      <p>Centrally located in Mandapeta with easy access from the surrounding areas of Tarawani Peta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CREDIBILITY -->
+<section id="credibility">
+  <div class="section-label">Our Commitment</div>
+  <h2 class="section-title">What You Can Expect</h2>
+  <p class="section-sub">We keep things straightforward: show up, learn properly, get your license.</p>
+  <div class="cred-grid">
+    <div class="cred-card">
+      <h3>🎯 Structured Curriculum</h3>
+      <p>Every lesson follows a logical progression — from basics to road confidence — so no session feels wasted.</p>
+    </div>
+    <div class="cred-card">
+      <h3>📄 Paperwork Made Simple</h3>
+      <p>RTO documentation is confusing for most people. We walk you through every step so nothing gets missed.</p>
+    </div>
+    <div class="cred-card">
+      <h3>⏰ Flexible Timing</h3>
+      <p>With slots from 6 AM to 8 PM every day, you can find a time that fits around your schedule.</p>
+    </div>
+    <div class="cred-card">
+      <h3>🤝 Patient Instruction</h3>
+      <p>Our instructors take the time to explain, not just demonstrate. Questions are always welcome.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="section-label">Find Us</div>
+  <h2 class="section-title">Located in Mandapeta</h2>
+  <p class="section-sub">Easy to find and accessible from across Mandapeta and surrounding areas.</p>
+  <div class="location-grid">
+    <div class="location-details">
+      <div class="loc-item">
+        <div class="loc-icon">📍</div>
+        <div>
+          <h4>Address</h4>
+          <p>New Victory Bazar, Opp. School Street,<br>Tarawani Peta, Mandapeta,<br>Andhra Pradesh – 533308</p>
+        </div>
+      </div>
+      <div class="loc-item">
+        <div class="loc-icon">📞</div>
+        <div>
+          <h4>Phone</h4>
+          <a href="tel:9246014444">92460 14444</a>
+        </div>
+      </div>
+      <div class="loc-item">
+        <div class="loc-icon">💬</div>
+        <div>
+          <h4>WhatsApp</h4>
+          <a href="https://wa.me/919246014444" target="_blank">Chat on WhatsApp</a>
+        </div>
+      </div>
+      <div class="loc-item">
+        <div class="loc-icon">🕐</div>
+        <div>
+          <h4>Hours</h4>
+          <p>Mon – Sun: 6:00 AM to 8:00 PM</p>
+        </div>
+      </div>
+    </div>
+    <div class="map-embed">
+      <p>📍 View on Google Maps</p>
+      <a class="btn-map" href="https://maps.app.goo.gl/BRMn7HQQANgAQ49q8" target="_blank">Open Directions →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-label">Common Questions</div>
+  <h2 class="section-title">FAQs</h2>
+  <p class="section-sub">A few things people ask before enrolling.</p>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q">Do you provide both car and two-wheeler training? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Yes. We offer training for both four-wheelers (manual and automatic) and two-wheelers. You can enrol for one or both.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Do you help with getting the RTO driving license? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Yes. We provide full RTO license assistance, including documentation support and mock driving tests to prepare you before the official test.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">I'm a nervous driver — can you still help me? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Absolutely. We have dedicated lessons specifically for nervous or anxious drivers. Lessons are calm, patient, and paced at your comfort level.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What are your training hours? <span class="faq-icon">+</span></button>
+      <div class="faq-a">We are open every day from 6:00 AM to 8:00 PM, including weekends. Early morning slots are available for those with work or college schedules.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How do I enrol or book a trial lesson? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Call or WhatsApp us on 92460 14444. We'll let you know about slot availability and answer any questions you have before you commit.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get in Touch</div>
+  <h2 class="section-title">Contact Us Today</h2>
+  <p class="section-sub">Call, WhatsApp, or visit us directly. We're open seven days a week from 6 AM.</p>
+  <div class="contact-grid">
+    <div class="contact-actions">
+      <a class="contact-btn call" href="tel:9246014444">
+        <div class="contact-btn-icon">📞</div>
+        <div class="contact-btn-text">
+          <strong>Call Now</strong>
+          <span>92460 14444</span>
+        </div>
+      </a>
+      <a class="contact-btn whatsapp" href="https://wa.me/919246014444" target="_blank">
+        <div class="contact-btn-icon">💬</div>
+        <div class="contact-btn-text">
+          <strong>WhatsApp Us</strong>
+          <span>Message us anytime</span>
+        </div>
+      </a>
+      <a class="contact-btn" style="background: rgba(255,255,255,0.08); color: #fff;" href="https://maps.app.goo.gl/BRMn7HQQANgAQ49q8" target="_blank">
+        <div class="contact-btn-icon">📍</div>
+        <div class="contact-btn-text">
+          <strong>Get Directions</strong>
+          <span>Open in Google Maps</span>
+        </div>
+      </a>
+    </div>
+    <div class="contact-info">
+      <div class="ci-item">
+        <div class="ci-icon">📍</div>
+        <div>
+          <h4>Address</h4>
+          <p>New Victory Bazar, Opp. School Street,<br>Tarawani Peta, Mandapeta, AP – 533308</p>
+        </div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon">📞</div>
+        <div>
+          <h4>Phone & WhatsApp</h4>
+          <p>92460 14444</p>
+        </div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon">🕐</div>
+        <div>
+          <h4>Hours</h4>
+          <p>Monday to Sunday<br>6:00 AM – 8:00 PM</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Vivekananda Driving School</div>
+  <div class="footer-right">Mandapeta, Andhra Pradesh · 92460 14444</div>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
